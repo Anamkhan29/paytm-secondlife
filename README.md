@@ -1,4 +1,4 @@
-# Paytm Feature Preview — Payments, Wallet & SecondLife
+# Paytm MoneyBridge — Turn eligible rewards into spending power
 
 **Paytm Build for India AI Hackathon · Gurugram**
 
@@ -7,6 +7,33 @@
 > Instead of only asking people to add money to a digital wallet, give them a new way to earn it from the things they already own.
 
 SecondLife is an independent, concept-stage circular commerce application that connects resale with digital wallet adoption. It demonstrates how selling unused belongings could create wallet balance that customers can spend with local merchants.
+
+## MoneyBridge — primary hackathon feature
+
+MoneyBridge is a proposed feature inside a digital payments hub. It consolidates **eligible, partner-funded rewards** into a single redemption experience, converts approved sample rewards into wallet balance, and lets the user optionally reserve a portion against a financial goal. SecondLife remains as a secondary demonstration of another wallet funding channel.
+
+### Three wallet growth objectives
+
+| Objective | MoneyBridge demonstration |
+| --- | --- |
+| Make the wallet the default balance | Convert eligible sample reward points and credits into the existing simulated wallet, then scan and pay using wallet-first checkout. |
+| Wallet to BFSI | Explicitly choose how much to reserve from a reward conversion for a user-defined goal. The same goal supports optional educational financial-service previews; no investment, loan, insurance or real account is opened. |
+| Merchant and platform play | Partners review and issue one-time sample reward events into a user's inventory. The consumer separately confirms eligible redemption; partner issuance and converted reward value are visible in the merchant hub. |
+
+### Demo flow
+
+1. Open **MoneyBridge** from Home or the sidebar. Five eligible sample sources provide ₹1,500 in potential wallet credits; a store-only voucher is deliberately excluded.
+2. Enter a target amount in the reward optimizer. Review the selected combination. The deterministic subset optimizer minimizes excess above the target (or maximizes coverage when the target cannot be reached), breaking equal-value ties by earlier expiration.
+3. Review conversion, enter an optional goal allocation, confirm the simulated redemption and check wallet history.
+4. Pay a sample merchant via wallet-first checkout. Reserved goal funds are protected from payments.
+5. Open **Merchant Hub**, review and confirm a sample partner reward issuance. Return to MoneyBridge to see the new reward. Issuing a reward does not credit the wallet until redemption is confirmed.
+6. Review the **Impact** screen for actual demo reward credits, reserved reward balance, partner issuance counts, wallet spending and collections.
+
+### Implementation and limitations
+
+The reward registry, rates, expiry windows and source balances are seeded fictional partner data. The optimizer is an exhaustive subset search over a small sample inventory, not a trained AI model or live API. Reward eligibility, user confirmation, duplicate redemption prevention and wallet accounting are implemented in the browser using localStorage. Every amount is simulated. Production conversion would depend on participating partners, consented account connectivity, verified redemption and settlement terms, secure idempotent backend processing and authorized wallet/payment infrastructure. Do not infer that every gift card, loyalty point or employer benefit is convertible.
+
+## Secondary concept: SecondLife
 
 ## Problem statement
 
@@ -192,4 +219,5 @@ These roadmap items are planned, not implemented in the current prototype.
 [GitHub profile](https://github.com/Anamkhan29)
 
 Built as an independent submission concept for the Paytm Build for India AI Hackathon, Gurugram. Not affiliated with or endorsed by Paytm. No live payments are processed.
+
 
