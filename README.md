@@ -29,7 +29,7 @@ SecondLife is a proposed feature inside Paytm, demonstrated independently in thi
 The core idea is a new source of wallet funding, rather than merely another marketplace for used goods. The same wallet connects three objectives:
 
 - **Wallet default balance:** resale and partner payouts credit the demo wallet; wallet-first and split payment options encourage spend.
-- **Wallet to BFSI:** reversible goal earmarks retain funds in the simulated wallet; financial service discovery provides educational, consent-based referral concepts, not actual products or applications.
+- **Wallet to BFSI — AI-Powered Goal Funding:** users describe unused belongings, receive indicative resale estimates ranked against their funding gap, and choose how much of confirmed sale proceeds to earmark for a goal. Existing financial-service previews remain optional and informational; no automatic product purchase.
 - **Merchant and platform:** partners submit offers on an active demo listing, platforms can simulate one payout per sample event, and a merchant view shows wallet and UPI collections. The role views use the same local demo ledger rather than separate live accounts.
 
 ## Payments hub scope
@@ -46,10 +46,10 @@ The independent, mobile-first payments hub demonstrates representative consumer 
 | Buyer matching | Review and accept simulated resale partner offers |
 | Wallet ledger | Credit sale proceeds and prevent a negative wallet balance |
 | Merchant checkout | Simulated Scan & Pay with sample merchants, custom amounts, wallet-first UPI split, and downloadable demo receipts |
-| Goal earmarks | Set a target, reserve or release wallet funds without moving real money |
-| BFSI discovery | Explore investing, insurance and credit information; no actual referral or eligibility decision |
+| AI-Powered Goal Funding | Create a goal and inventory, rank condition-adjusted indicative resale estimates against the funding gap, and allocate confirmed sale proceeds with an explicit editable split |
+| BFSI discovery | Connect goal context to optional existing financial-service educational previews; no actual referral or eligibility decision |
 | Merchant Hub | Partner-submitted offer, three one-time sample platform payouts and collection breakdown |
-| Impact dashboard | Display wallet funding, spending, retained balance, goal reservations, product discovery and partner metrics |
+| Impact dashboard | Display wallet funding, spending, retained balance, resale-funded goal balance, contributing sales and partner metrics |
 | Demo reset | Clear browser-local state and repeat the experience |
 
 ## How it works
@@ -62,13 +62,15 @@ flowchart TD
     D --> E[Customer accepts offer]
     E --> F[Confirm simulated handover]
     F --> G[Credit demo wallet ledger]
+    G --> J[Optional sale proceeds allocation to goal]
+    J --> K[Goal progress and optional financial-service discovery]
     G --> H[Simulated merchant checkout]
     H --> I[Impact dashboard]
 ```
 
 ### Example customer journey
 
-Anam has a pair of unused wireless headphones in good condition. SecondLife estimates an illustrative resale range of ₹1,200–₹1,500. Anam accepts a sample offer of ₹1,350, confirms a simulated handover and sees ₹1,350 credited to her demo wallet. She can then use part of that balance for an everyday merchant purchase.
+Anam has a pair of unused wireless headphones in good condition. SecondLife estimates an illustrative resale range of ₹1,200–₹1,500. Anam accepts a sample offer of ₹1,350, confirms a simulated handover and sees ₹1,350 credited to her demo wallet. She can choose to reserve ₹500 for her goal and retain ₹850 as spendable demo wallet balance. Goal recommendations estimate potential funding only; progress changes after a confirmed simulated sale, not after an estimate.
 
 These values are examples from the demo's seeded data, not live market prices or actual payments.
 
@@ -131,7 +133,7 @@ paytm-secondlife/
 3. Review the indicative price range and accept a sample offer.
 4. Confirm the simulated handover to credit the wallet.
 5. In Wallet, choose a demo merchant and select **Simulate scan**, or open a merchant payment directly. Enter a whole-rupee amount; see the wallet/UPI breakdown, confirm the simulated payment, and review or save the receipt. A shortfall is covered by simulated UPI only. Wallet-spend metrics count only the wallet-funded portion. Total funding distinguishes resale, platform payouts and other demo credits; consumer transfers/bills are excluded from the local merchant collection metric.
-6. In **Grow**, set a financial goal, reserve part of the wallet balance and explore the educational product previews. Release earmarked funds if needed.
+6. Open **Goal Funding**, set a financial goal, add sample belongings or describe your own, and review the estimated funding plan. Select an item to sell, accept a sample offer, choose the amount to reserve at handover, and confirm. Review actual demo goal progress and remaining spendable balance. Release funds if needed; educational financial-service previews remain optional.
 7. In **Merchant Hub**, create a custom partner offer on an active listing, review a sample platform payout and confirm it to replenish the wallet. Review merchant collections.
 8. Review the **Impact** dashboard.
 9. Select **Reset demo** to try another scenario.
@@ -155,6 +157,7 @@ A pilot with participating resale merchants could compare an optional wallet pay
 - Average maintained balance and proceeds retained after 7 and 30 days.
 - Percentage of sale proceeds spent using the wallet.
 - Repeat selling and merchant transaction rates.
+- Goal funding conversion: percentage of sellers choosing goal contributions, amounts reserved from resale, and goal completion.
 - Time to sale, completion rates, disputes and partner unit economics.
 
 These are proposed success metrics, not results from an actual pilot.
@@ -165,7 +168,7 @@ These are proposed success metrics, not results from an actual pilot.
 - Valuations are indicative and depend on the available data and condition.
 - Uploaded photos are used only for local preview in this version.
 - All buyer offers, handovers, QR scan interactions, wallet and UPI payments are simulated. There is no camera access, actual QR decoding or payment processing.
-- The prototype collects no bank credentials, UPI PINs or payment account information. Goal funds remain part of the simulated wallet; product discovery is informational only, with no loan approval, financial advice, policy, investment or real referral. Merchant and consumer roles share the same browser state and are not authenticated.
+- The prototype collects no bank credentials, UPI PINs or payment account information. Goal funds remain part of the simulated wallet; the ranking uses a lightweight text classifier and seeded comparables, not image recognition or a generative model; product discovery is informational only, with no loan approval, financial advice, policy, investment or real referral. Merchant and consumer roles share the same browser state and are not authenticated.
 - A real deployment would require seller and buyer verification, fraud detection, secure settlement, dispute handling, privacy safeguards and applicable payment and wallet approvals.
 
 ## Current scope and future roadmap
@@ -189,3 +192,4 @@ These roadmap items are planned, not implemented in the current prototype.
 [GitHub profile](https://github.com/Anamkhan29)
 
 Built as an independent submission concept for the Paytm Build for India AI Hackathon, Gurugram. Not affiliated with or endorsed by Paytm. No live payments are processed.
+
