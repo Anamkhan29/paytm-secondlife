@@ -219,14 +219,14 @@ function mbOptimize(target,items){
 }
 function mbOpenReview(){
  const chosen=mbSelected(),total=mbSum(chosen);if(!total)return;
- mbReview={ids:chosen.map(r=>r.id),amount:total};$("mbReviewPanel").classList.remove("hidden");
+ mbReview={ids:chosen.map(r=>r.id),amount:total,goalName:state.goal.name,goalTarget:state.goal.target};$("mbReviewPanel").classList.remove("hidden");
  $("mbReviewContent").innerHTML=chosen.map(r=>'<div class="pay-breakdown-row"><span>'+esc(r.name)+'</span><strong>'+rupee(mbValue(r))+'</strong></div>').join("")+'<div class="quote"><span>Total sample credit · no demo fee</span><strong>'+rupee(total)+'</strong></div><label for="mbAllocation">Optional allocation to '+esc(state.goal.name)+' (₹)</label><input id="mbAllocation" type="number" min="0" max="'+mbGoalMax(total)+'" step="1" value="0"><p id="mbSplit" class="fine">'+rupee(total)+' available to spend · ₹0 reserved</p><label class="check"><input type="checkbox" id="mbConsent"> I confirm redemption of the selected sample rewards and the displayed wallet/goal split.</label><p class="fine" id="mbError" role="alert"></p><button class="primary" id="mbConfirm">Confirm simulated conversion</button> <button class="ghost" id="mbCancel">Cancel</button>';
  $("mbAllocation").addEventListener("input",()=>{const n=Number($("mbAllocation").value);$("mbSplit").textContent=Number.isSafeInteger(n)&&n>=0&&n<=mbGoalMax(total)?rupee(total-n)+" available to spend · "+rupee(n)+" reserved":"Enter a whole rupee amount within the remaining goal and conversion value."});
  $("mbReviewPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function mbConvert(){
  if(!mbReview)return;const chosen=state.rewards.filter(r=>mbReview.ids.includes(r.id)&&mbEligible(r)),total=mbSum(chosen),raw=$("mbAllocation").value.trim(),allocation=Number(raw);
- if(chosen.length!==mbReview.ids.length||total!==mbReview.amount){mbClearReview();render();toast("Reward eligibility changed. Review again.");return}
+ if(chosen.length!==mbReview.ids.length||total!==mbReview.amount||state.goal.name!==mbReview.goalName||state.goal.target!==mbReview.goalTarget){mbClearReview();render();toast("Reward eligibility or goal changed. Review again.");return}
  if(!$("mbConsent").checked||!raw||!Number.isSafeInteger(allocation)||allocation<0||allocation>mbGoalMax(total)){$("mbError").textContent="Confirm consent and enter a valid goal allocation.";return}
  const date=new Date().toLocaleString(),previous=reservedBalance(),resale=Math.min(state.goal.resaleReserved,previous),reward=Math.min(state.goal.rewardReserved,previous-resale);
  const record={ids:chosen.map(r=>r.id),names:chosen.map(r=>r.name),amount:total,allocation,goalName:state.goal.name,date};
