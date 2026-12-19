@@ -2,7 +2,7 @@
 
 **Paytm Build for India AI Hackathon · Gurugram**
 
-[Live Demo](https://secondlife-wallet-demo.mixedapple32.chatgpt.site) · [GitHub Repository](https://github.com/Anamkhan29/paytm-secondlife)
+[Live Demo](https://anamkhan29.github.io/paytm-secondlife/) · [GitHub Repository](https://github.com/Anamkhan29/paytm-secondlife)
 
 > Instead of only asking people to add money to a digital wallet, give them a new way to earn it from the things they already own.
 
@@ -36,8 +36,8 @@ The core idea is a new source of wallet funding, rather than merely another mark
 | Assisted categorization | Lightweight text classifier identifies supported product categories |
 | Resale valuation | Condition-adjusted price range derived from seeded comparable values |
 | Buyer matching | Review and accept simulated resale partner offers |
-| Wallet ledger | Credit sale proceeds, display balance and prevent insufficient-balance purchases |
-| Merchant checkout | Simulated payments for groceries, meals and transit |
+| Wallet ledger | Credit sale proceeds and prevent a negative wallet balance |
+| Merchant checkout | Simulated Scan & Pay with sample merchants, custom amounts, wallet-first UPI split, and downloadable demo receipts |
 | Impact dashboard | Display resale proceeds, completed sales, wallet spending and remaining balance |
 | Demo reset | Clear browser-local state and repeat the experience |
 
@@ -119,7 +119,7 @@ paytm-secondlife/
 2. Confirm ownership and select **Estimate & find buyers**.
 3. Review the indicative price range and accept a sample offer.
 4. Confirm the simulated handover to credit the wallet.
-5. Make a simulated merchant payment.
+5. In Wallet, choose a demo merchant and select **Simulate scan**, or open a merchant payment directly. Enter a whole-rupee amount; see the wallet/UPI breakdown, confirm the simulated payment, and review or save the receipt. A shortfall is covered by simulated UPI only. Wallet-spend metrics count only the wallet-funded portion.
 6. Review the **Impact** dashboard.
 7. Select **Reset demo** to try another scenario.
 
@@ -151,7 +151,7 @@ These are proposed success metrics, not results from an actual pilot.
 - The customer confirms ownership and selects each offer.
 - Valuations are indicative and depend on the available data and condition.
 - Uploaded photos are used only for local preview in this version.
-- All buyer offers, handovers and wallet transactions are simulated.
+- All buyer offers, handovers, QR scan interactions, wallet and UPI payments are simulated. There is no camera access, actual QR decoding or payment processing.
 - The prototype collects no bank credentials, UPI PINs or payment account information.
 - A real deployment would require seller and buyer verification, fraud detection, secure settlement, dispute handling, privacy safeguards and applicable payment and wallet approvals.
 
