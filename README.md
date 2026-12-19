@@ -1,4 +1,4 @@
-# SecondLife — Turn unused belongings into everyday spending power
+# Paytm Feature Preview — Payments, Wallet & SecondLife
 
 **Paytm Build for India AI Hackathon · Gurugram**
 
@@ -16,7 +16,7 @@ UPI makes it convenient to pay directly from a bank account. A wallet therefore 
 
 At the same time, selling unused belongings can be inconvenient: owners must estimate prices, prepare listings, find buyers and coordinate a handover.
 
-## Our solution — a proposed Paytm wallet feature
+## Our solution — a proposed integrated Paytm wallet feature
 
 SecondLife is a proposed feature inside Paytm, demonstrated independently in this browser prototype. It connects these two challenges through an AI-assisted resale journey:
 
@@ -31,6 +31,10 @@ The core idea is a new source of wallet funding, rather than merely another mark
 - **Wallet default balance:** resale and partner payouts credit the demo wallet; wallet-first and split payment options encourage spend.
 - **Wallet to BFSI:** reversible goal earmarks retain funds in the simulated wallet; financial service discovery provides educational, consent-based referral concepts, not actual products or applications.
 - **Merchant and platform:** partners submit offers on an active demo listing, platforms can simulate one payout per sample event, and a merchant view shows wallet and UPI collections. The role views use the same local demo ledger rather than separate live accounts.
+
+## Payments hub scope
+
+The independent, mobile-first payments hub demonstrates representative consumer services: sample Scan & Pay, money transfers to fictional contacts and bank recipients, balance/history, demo wallet top-ups and receipts, mobile/DTH/FASTag and electricity/water/gas/broadband/card-bill payments, sample travel and metro checkout, offer discovery and financial-service educational previews. SecondLife is accessible as a feature from the home page instead of being the entire application. A fictional bank balance starts at ₹50,000 and is debited for simulated UPI and wallet top-ups. All recipients and billers are samples; no booking, settlement, real QR, live account, actual reward, actual financial product or real payment is created. This is not a complete Paytm app replica or production integration.
 
 ## Key features
 
@@ -122,11 +126,11 @@ paytm-secondlife/
 
 ## Demo walkthrough
 
-1. Open the live demo and select **Use sample** for any item.
+1. Open the live demo, select **Explore SecondLife**, and select **Use sample** for any item.
 2. Confirm ownership and select **Estimate & find buyers**.
 3. Review the indicative price range and accept a sample offer.
 4. Confirm the simulated handover to credit the wallet.
-5. In Wallet, choose a demo merchant and select **Simulate scan**, or open a merchant payment directly. Enter a whole-rupee amount; see the wallet/UPI breakdown, confirm the simulated payment, and review or save the receipt. A shortfall is covered by simulated UPI only. Wallet-spend metrics count only the wallet-funded portion.
+5. In Wallet, choose a demo merchant and select **Simulate scan**, or open a merchant payment directly. Enter a whole-rupee amount; see the wallet/UPI breakdown, confirm the simulated payment, and review or save the receipt. A shortfall is covered by simulated UPI only. Wallet-spend metrics count only the wallet-funded portion. Total funding distinguishes resale, platform payouts and other demo credits; consumer transfers/bills are excluded from the local merchant collection metric.
 6. In **Grow**, set a financial goal, reserve part of the wallet balance and explore the educational product previews. Release earmarked funds if needed.
 7. In **Merchant Hub**, create a custom partner offer on an active listing, review a sample platform payout and confirm it to replenish the wallet. Review merchant collections.
 8. Review the **Impact** dashboard.
