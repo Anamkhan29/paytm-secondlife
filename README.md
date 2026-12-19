@@ -16,9 +16,9 @@ UPI makes it convenient to pay directly from a bank account. A wallet therefore 
 
 At the same time, selling unused belongings can be inconvenient: owners must estimate prices, prepare listings, find buyers and coordinate a handover.
 
-## Our solution
+## Our solution — a proposed Paytm wallet feature
 
-SecondLife connects these two challenges through an AI-assisted resale journey:
+SecondLife is a proposed feature inside Paytm, demonstrated independently in this browser prototype. It connects these two challenges through an AI-assisted resale journey:
 
 1. A customer adds a photo and describes an unused item.
 2. The application classifies the item and estimates an indicative value using sample comparable prices.
@@ -26,7 +26,11 @@ SecondLife connects these two challenges through an AI-assisted resale journey:
 4. Following a simulated verified handover, the sale proceeds are credited to the demo wallet.
 5. The customer can use the balance for simulated purchases with everyday merchants.
 
-The core idea is a new source of wallet funding, rather than merely another marketplace for used goods.
+The core idea is a new source of wallet funding, rather than merely another marketplace for used goods. The same wallet connects three objectives:
+
+- **Wallet default balance:** resale and partner payouts credit the demo wallet; wallet-first and split payment options encourage spend.
+- **Wallet to BFSI:** reversible goal earmarks retain funds in the simulated wallet; financial service discovery provides educational, consent-based referral concepts, not actual products or applications.
+- **Merchant and platform:** partners submit offers on an active demo listing, platforms can simulate one payout per sample event, and a merchant view shows wallet and UPI collections. The role views use the same local demo ledger rather than separate live accounts.
 
 ## Key features
 
@@ -38,7 +42,10 @@ The core idea is a new source of wallet funding, rather than merely another mark
 | Buyer matching | Review and accept simulated resale partner offers |
 | Wallet ledger | Credit sale proceeds and prevent a negative wallet balance |
 | Merchant checkout | Simulated Scan & Pay with sample merchants, custom amounts, wallet-first UPI split, and downloadable demo receipts |
-| Impact dashboard | Display resale proceeds, completed sales, wallet spending and remaining balance |
+| Goal earmarks | Set a target, reserve or release wallet funds without moving real money |
+| BFSI discovery | Explore investing, insurance and credit information; no actual referral or eligibility decision |
+| Merchant Hub | Partner-submitted offer, three one-time sample platform payouts and collection breakdown |
+| Impact dashboard | Display wallet funding, spending, retained balance, goal reservations, product discovery and partner metrics |
 | Demo reset | Clear browser-local state and repeat the experience |
 
 ## How it works
@@ -120,8 +127,10 @@ paytm-secondlife/
 3. Review the indicative price range and accept a sample offer.
 4. Confirm the simulated handover to credit the wallet.
 5. In Wallet, choose a demo merchant and select **Simulate scan**, or open a merchant payment directly. Enter a whole-rupee amount; see the wallet/UPI breakdown, confirm the simulated payment, and review or save the receipt. A shortfall is covered by simulated UPI only. Wallet-spend metrics count only the wallet-funded portion.
-6. Review the **Impact** dashboard.
-7. Select **Reset demo** to try another scenario.
+6. In **Grow**, set a financial goal, reserve part of the wallet balance and explore the educational product previews. Release earmarked funds if needed.
+7. In **Merchant Hub**, create a custom partner offer on an active listing, review a sample platform payout and confirm it to replenish the wallet. Review merchant collections.
+8. Review the **Impact** dashboard.
+9. Select **Reset demo** to try another scenario.
 
 ## Business value for Paytm
 
@@ -152,7 +161,7 @@ These are proposed success metrics, not results from an actual pilot.
 - Valuations are indicative and depend on the available data and condition.
 - Uploaded photos are used only for local preview in this version.
 - All buyer offers, handovers, QR scan interactions, wallet and UPI payments are simulated. There is no camera access, actual QR decoding or payment processing.
-- The prototype collects no bank credentials, UPI PINs or payment account information.
+- The prototype collects no bank credentials, UPI PINs or payment account information. Goal funds remain part of the simulated wallet; product discovery is informational only, with no loan approval, financial advice, policy, investment or real referral. Merchant and consumer roles share the same browser state and are not authenticated.
 - A real deployment would require seller and buyer verification, fraud detection, secure settlement, dispute handling, privacy safeguards and applicable payment and wallet approvals.
 
 ## Current scope and future roadmap
